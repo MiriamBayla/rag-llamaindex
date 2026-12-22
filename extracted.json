@@ -1,0 +1,1506 @@
+{
+  "files": {
+    "kiro-steering/product.md": {
+      "tool": "kiro",
+      "hash": "f1db49456c7078707c6a083703e59985be5107c4814be3bf2a7a0c5320468306",
+      "read_on": "2026-12-22"
+    },
+    "kiro-steering/structure.md": {
+      "tool": "kiro",
+      "hash": "fc4585785a4342377aa6dcd206dc3e13d35ec45faa15f4935fad1027d83c0be8",
+      "read_on": "2026-12-22"
+    },
+    "kiro-steering/tech.md": {
+      "tool": "kiro",
+      "hash": "9335b82d790f3eb1ef56aed6eb235cbd755dc2d13b5f6e13e245d4b90a92eafe",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/CLAUDE.md": {
+      "tool": "claude_code",
+      "hash": "c9919dd643b23f43cb679759581381b682b4274eb9f2b01af72543d4ac926cbd",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/data-and-integrations.md": {
+      "tool": "claude_code",
+      "hash": "f23e539627f1f1022e1a2f4c8ab082071070e911c600bdf3b2f1658fe72aace8",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/decisions.md": {
+      "tool": "claude_code",
+      "hash": "f53c2d8d44ec95b9abe3e68d97ad21159655123385bf9fff081292abc8c87b01",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/sensitive-areas.md": {
+      "tool": "claude_code",
+      "hash": "76896fbc8f1a1d28973e4408d5fd5b89e11535ad651e75d705aae732acd6edb4",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/spec.md": {
+      "tool": "claude_code",
+      "hash": "c474bf840ad1796195463f30a2dcf8fab161fde358bb91952308bf6ce860a99f",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/tasks.md": {
+      "tool": "claude_code",
+      "hash": "4a707e0d0260d2138f365e7c4a798264ddd3f11ed73484b7532c5d5ec1c1edfa",
+      "read_on": "2026-12-22"
+    },
+    "claude-code/ui-rules.md": {
+      "tool": "claude_code",
+      "hash": "3d5cb5446b270fac99769a038ab9b9d5b5c9b399484567058d085c03edbb901a",
+      "read_on": "2026-12-22"
+    }
+  },
+  "items": {
+    "decisions": [
+      {
+        "title": "AI Models",
+        "summary": "AWS Bedrock models (Nova Pro, Claude Sonnet 3.7/4) were chosen for AI integration.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "product.md",
+          "heading": "AI Integration",
+          "line": 17,
+          "text": "The game heavily leverages AWS Bedrock models (Nova Pro, Claude Sonnet 3.7/4) for:"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Real-time Multiplayer",
+        "summary": "WebSocket-based client-server architecture was chosen for responsive gameplay.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "product.md",
+          "heading": "Product Overview",
+          "line": 8,
+          "text": "- **Real-time Multiplayer**: WebSocket-based client-server architecture for responsive gameplay"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vue.js Frontend",
+        "summary": "Vue.js was chosen for the frontend application.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Root Level Organization",
+          "line": 5,
+          "text": "├── client/           # Vue.js frontend application"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Bun WebSocket Server",
+        "summary": "Bun was chosen for the WebSocket server.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Root Level Organization",
+          "line": 6,
+          "text": "├── server/           # Bun WebSocket server"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "AI Image Generation Service",
+        "summary": "A separate service for AI image generation was chosen.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Root Level Organization",
+          "line": 7,
+          "text": "├── item-images/      # Separate service for AI image generation"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Pinia State Management",
+        "summary": "Pinia was chosen for state management in the client.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Client Structure (`client/`)",
+          "line": 17,
+          "text": "- **src/stores/**: Pinia state management (game.ts)"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Bun Test Framework",
+        "summary": "Bun test framework was chosen for server unit tests.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Server Structure (`server/`)",
+          "line": 29,
+          "text": "- **__tests__/**: Unit tests with Bun test framework"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vitest with Vue Test Utils",
+        "summary": "Vitest with Vue Test Utils was chosen for client tests.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Testing Structure",
+          "line": 59,
+          "text": "- Client tests use Vitest with Vue Test Utils"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "CloudFormation for Infrastructure",
+        "summary": "CloudFormation YAML templates were chosen for infrastructure as code.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Infrastructure as Code",
+          "line": 53,
+          "text": "- CloudFormation YAML templates"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "TypeScript Preferred",
+        "summary": "TypeScript is preferred over JavaScript for new code.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "File Naming Conventions",
+          "line": 66,
+          "text": "- **.ts/.js extensions**: TypeScript preferred, JavaScript for legacy word lists"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Bun",
+        "summary": "Bun is the primary JavaScript runtime for both client and server development.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Runtime & Build System",
+          "line": 4,
+          "text": "- **Bun**: Primary JavaScript runtime for both client and server development"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Docker/Podman",
+        "summary": "Docker/Podman is used for containerized development environment with compose orchestration.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Runtime & Build System",
+          "line": 5,
+          "text": "- **Docker/Podman**: Containerized development environment with compose orchestration"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "TypeScript",
+        "summary": "TypeScript is used throughout the codebase for type safety.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Runtime & Build System",
+          "line": 6,
+          "text": "- **TypeScript**: Used throughout the codebase for type safety"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vue.js 3",
+        "summary": "Vue.js 3 is the component-based UI framework using Composition API.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Frontend (Client)",
+          "line": 9,
+          "text": "- **Vue.js 3**: Component-based UI framework using Composition API"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Pinia",
+        "summary": "Pinia is used for state management for reactive game state.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Frontend (Client)",
+          "line": 10,
+          "text": "- **Pinia**: State management for reactive game state"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vite",
+        "summary": "Vite is the build tool and development server.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Frontend (Client)",
+          "line": 11,
+          "text": "- **Vite**: Build tool and development server"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vue Router",
+        "summary": "Vue Router is used for client-side routing.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Frontend (Client)",
+          "line": 12,
+          "text": "- **Vue Router**: Client-side routing"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vitest",
+        "summary": "Vitest is the unit testing framework.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Frontend (Client)",
+          "line": 13,
+          "text": "- **Vitest**: Unit testing framework"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Bun WebSocket Server",
+        "summary": "Bun WebSocket Server is used for real-time bidirectional communication.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Backend (Server)",
+          "line": 16,
+          "text": "- **Bun WebSocket Server**: Real-time bidirectional communication"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "AWS SDK",
+        "summary": "AWS SDK is used for integration with AWS services.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Backend (Server)",
+          "line": 17,
+          "text": "- **AWS SDK**: Integration with AWS services"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Sharp",
+        "summary": "Sharp is the image processing library.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Backend (Server)",
+          "line": 18,
+          "text": "- **Sharp**: Image processing library"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Redis",
+        "summary": "Redis is used for caching and session management.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Backend (Server)",
+          "line": 19,
+          "text": "- **Redis**: Caching and session management"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Amazon Bedrock",
+        "summary": "Amazon Bedrock is used for AI model integration.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "AWS Services",
+          "line": 22,
+          "text": "- **Amazon Bedrock**: AI model integration (Nova Pro, Claude Sonnet 3.7/4, Nova Canvas, Titan Text Embeddings v2)"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DynamoDB",
+        "summary": "DynamoDB is used for game state and inventory persistence.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "AWS Services",
+          "line": 23,
+          "text": "- **DynamoDB**: Game state and inventory persistence"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Amazon Cognito",
+        "summary": "Amazon Cognito is used for user authentication and authorization.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "AWS Services",
+          "line": 24,
+          "text": "- **Amazon Cognito**: User authentication and authorization"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "S3 + CloudFront",
+        "summary": "S3 + CloudFront is used for asset storage and content delivery.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "AWS Services",
+          "line": 25,
+          "text": "- **S3 + CloudFront**: Asset storage and content delivery"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "MemoryDB",
+        "summary": "MemoryDB is the vector database for image matching.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "AWS Services",
+          "line": 26,
+          "text": "- **MemoryDB**: Vector database for image matching"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "ESLint",
+        "summary": "ESLint is used for linting with Vue and TypeScript configurations.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Code Quality",
+          "line": 71,
+          "text": "- **ESLint**: Linting with Vue and TypeScript configurations"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Prettier",
+        "summary": "Prettier is used for code formatting.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Code Quality",
+          "line": 72,
+          "text": "- **Prettier**: Code formatting"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "TypeScript Strict Checking",
+        "summary": "Strict type checking is enabled in TypeScript.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Code Quality",
+          "line": 73,
+          "text": "- **TypeScript**: Strict type checking enabled"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Vitest Coverage Reporting",
+        "summary": "Vitest is used for unit testing with coverage reporting.",
+        "reason": "",
+        "source": {
+          "tool": "kiro",
+          "file": "tech.md",
+          "heading": "Code Quality",
+          "line": 74,
+          "text": "- **Vitest**: Unit testing with coverage reporting"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Single File",
+        "summary": "All HTML, CSS, and JavaScript are in one file, index.html.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Tech stack",
+          "line": 15,
+          "text": "- One file, `index.html`, holds all the HTML, CSS and JavaScript (1,461 lines, about 1.2 MB, mostly embedded images)."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Plain JavaScript",
+        "summary": "No framework, package manager, build step, or automated test suite is used.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Tech stack",
+          "line": 16,
+          "text": "- Plain JavaScript. There is no framework, package manager, build step or automated test suite in the source."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Google Fonts",
+        "summary": "Secular One for headings and Assistant for body text are used from Google Fonts.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Tech stack",
+          "line": 17,
+          "text": "- Google Fonts: Secular One for headings and Assistant for body text."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "EmailJS for Form Sending",
+        "summary": "EmailJS is used to send forms, with no backend or database.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Tech stack",
+          "line": 18,
+          "text": "- EmailJS sends the forms. There is no backend and no database."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "No Database",
+        "summary": "The website does not use a database for storing data.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Database",
+          "line": 5,
+          "text": "The website has no database. There are no tables, fields, schemas or migrations. No database change was made, in the last month or at any other time, as far as the source shows."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Data Storage in HTML",
+        "summary": "Business details, hours, flavors, spreads, catering items, prices, and interface text are stored in `CONFIG`, `DATA`, and `I18N` sections of `index.html`.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 12,
+          "text": "| Flavors, spreads, catering items, prices | `DATA` in `index.html` | The file is edited |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Browser Local Storage",
+        "summary": "Chosen language and catering cart data are stored in the browser's `localStorage`.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 14,
+          "text": "| Chosen language | Browser `localStorage`, key `hb-lang` | The visitor clears it |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Email for Orders and Messages",
+        "summary": "Orders and messages are sent and managed via email only.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 16,
+          "text": "| Orders and messages | Email only | Managed in the mailbox |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "External Ordering Site",
+        "summary": "The external ordering site (`tbit.be` link) is used for café menu, café prices, and regular orders.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Outside services",
+          "line": 33,
+          "text": "| External ordering site (`tbit.be` link) | Café menu, café prices and regular orders |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "EmailJS for Sending Emails",
+        "summary": "EmailJS is used for sending catering orders and messages.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Outside services",
+          "line": 34,
+          "text": "| EmailJS | Sending catering orders and messages |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Google Fonts",
+        "summary": "Google Fonts is used for Secular One and Assistant fonts.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Outside services",
+          "line": 36,
+          "text": "| Google Fonts | Secular One and Assistant |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "No Environment Variables",
+        "summary": "All settings are stored in `CONFIG` within `index.html`, and no environment variables are used.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Environment variables",
+          "line": 43,
+          "text": "There are none. All settings are in `CONFIG`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "No Installed Packages",
+        "summary": "The site does not use any installed packages; it loads fonts from Google and calls the EmailJS web address directly.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Dependencies",
+          "line": 47,
+          "text": "There are no installed packages. The site loads fonts from Google and calls the EmailJS web address directly, without the EmailJS library."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-01: One self-contained HTML file",
+        "summary": "Keep HTML, CSS, JavaScript and images in one `index.html`, without a framework or build step.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-01: One self-contained HTML file",
+          "line": 7,
+          "text": "**Decision:** Keep HTML, CSS, JavaScript and images in one `index.html`, without a framework or build step."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-02: Business details in one place",
+        "summary": "Phone, email, links, hours and email settings live in the `CONFIG` object.",
+        "reason": "The source comment says 'Business details: edit these in one place'.",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-02: Business details in one place",
+          "line": 14,
+          "text": "**Decision:** Phone, email, links, hours and email settings live in the `CONFIG` object."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-03: Two languages, English and Hebrew",
+        "summary": "Translate the whole interface into English and Hebrew, with a language button in the menu.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-03: Two languages, English and Hebrew",
+          "line": 21,
+          "text": "**Decision:** Translate the whole interface into English and Hebrew, with a language button in the menu."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-04: Views switched by hash",
+        "summary": "Home, Menu, Catering and Contact are sections in one page, shown or hidden by the address hash.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-04: Views switched by hash",
+          "line": 27,
+          "text": "**Decision:** Home, Menu, Catering and Contact are sections in one page, shown or hidden by the address hash."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-05: Café orders stay on the external ordering site",
+        "summary": "Link to the existing ordering site for café orders and current café prices.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-05: Café orders stay on the external ordering site",
+          "line": 32,
+          "text": "**Decision:** Link to the existing ordering site for café orders and current café prices."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-06: Catering orders are sent by email with EmailJS",
+        "summary": "Send the catering form and contact form through EmailJS straight from the browser.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-06: Catering orders are sent by email with EmailJS",
+          "line": 38,
+          "text": "**Decision:** Send the catering form and contact form through EmailJS straight from the browser."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-07: A failed order always has another way out",
+        "summary": "If sending fails, show four options: open in Gmail, open in an email app, copy the text, or call.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-07: A failed order always has another way out",
+          "line": 44,
+          "text": "**Decision:** If sending fails, show four options: open in Gmail, open in an email app, copy the text, or call."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-08: Orders are confirmed by phone",
+        "summary": "The site shows an estimated total only. The café calls to confirm the details, the final total and the down payment.",
+        "reason": "The site text says prices may change.",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-08: Orders are confirmed by phone",
+          "line": 50,
+          "text": "**Decision:** The site shows an estimated total only. The café calls to confirm the details, the final total and the down payment."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-09: No database",
+        "summary": "The site has no database. Catalog data is written in the code, the cart is stored in the browser, and orders exist only as emails.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-09: No database",
+          "line": 56,
+          "text": "**Decision:** The site has no database. Catalog data is written in the code, the cart is stored in the browser, and orders exist only as emails."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-10: Status is calculated in Israel time",
+        "summary": "Use the `Asia/Jerusalem` time zone for the open status and pickup times.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-10: Status is calculated in Israel time",
+          "line": 62,
+          "text": "**Decision:** Use the `Asia/Jerusalem` time zone for the open status and pickup times."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-11: Yellow brand look with red actions",
+        "summary": "Yellow is the main brand color, and red marks action buttons and price-group headings.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-11: Yellow brand look with red actions",
+          "line": 68,
+          "text": "**Decision:** Yellow is the main brand color, and red marks action buttons and price-group headings."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "DEC-12: Bagels are drawn in code",
+        "summary": "The eight flavor pictures are SVG drawings generated by `bagelSVG`, not photos.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-12: Bagels are drawn in code",
+          "line": 74,
+          "text": "**Decision:** The eight flavor pictures are SVG drawings generated by `bagelSVG`, not photos."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "EmailJS",
+        "summary": "EmailJS was chosen for handling catering orders and messages.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-01: Order email address (high)",
+          "line": 7,
+          "text": "`CONFIG.orderEmail` is the address passed to EmailJS for catering orders and messages. After any change to it or to the EmailJS template, send a test order and check that it arrives."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Single Page Design",
+        "summary": "The site is a single page with four views, chosen by the address hash.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Pages",
+          "line": 12,
+          "text": "The site is a single page with four views, chosen by the address hash."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Main Colors",
+        "summary": "Yellow (#F7B71D) and red (#B3242A) are the main brand colors.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Main colors",
+          "line": 5,
+          "text": "The main color of the design is yellow, `#F7B71D` (variable `--yolk`). It fills the header and page headings, and it is the browser theme color. The main action color is red, `#B3242A` (variable `--red`)."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Dark Mode",
+        "summary": "The site follows the device's dark mode with specific color adjustments.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Dark mode",
+          "line": 24,
+          "text": "The site follows the device's dark mode. The background becomes `#22150D` and the text `#FBEBD0`. Sections that stay yellow or cream must use the `-fixed` text colors, because `--ink` turns light in dark mode."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Fonts",
+        "summary": "Secular One for headings and Assistant for body text.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Fonts",
+          "line": 28,
+          "text": "- Headings: Secular One"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Languages",
+        "summary": "The interface is available in English and Hebrew, with English as the default.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Languages",
+          "line": 33,
+          "text": "The interface is available in two languages: English and Hebrew. English is the default. No other language exists in the source."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Phone Layout",
+        "summary": "Responsive layout adjustments for screens 900px and below.",
+        "reason": "",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Phone layout",
+          "line": 52,
+          "text": "- At 900 px and below, the menu closes into a menu button."
+        },
+        "first_seen": "2026-12-22"
+      }
+    ],
+    "rules": [
+      {
+        "title": "Kebab-Case Naming",
+        "summary": "Use kebab-case for file names, component names, and message types.",
+        "scope": "naming",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "Message-Driven Communication",
+          "line": 47,
+          "text": "- WebSocket messages follow consistent naming patterns (kebab-case)"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "CamelCase Naming",
+        "summary": "Use camelCase for JavaScript/TypeScript variables and functions.",
+        "scope": "naming",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "File Naming Conventions",
+          "line": 64,
+          "text": "- **camelCase**: For JavaScript/TypeScript variables and functions"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "PascalCase Naming",
+        "summary": "Use PascalCase for Vue components and TypeScript interfaces.",
+        "scope": "naming",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "File Naming Conventions",
+          "line": 65,
+          "text": "- **PascalCase**: For Vue components and TypeScript interfaces"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "File Extensions",
+        "summary": "Use .ts for TypeScript and .js for legacy JavaScript files.",
+        "scope": "naming",
+        "source": {
+          "tool": "kiro",
+          "file": "structure.md",
+          "heading": "File Naming Conventions",
+          "line": 66,
+          "text": "- **.ts/.js extensions**: TypeScript preferred, JavaScript for legacy word lists"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Business Details",
+        "summary": "Change business details in `CONFIG` and catering items and prices in `DATA`, not in the HTML.",
+        "scope": "data",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Working rules",
+          "line": 31,
+          "text": "- Change business details in `CONFIG`, and catering items and prices in `DATA`. Do not hard-code them in the HTML."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Interface Text",
+        "summary": "Every new interface text needs both an `en` and a `he` entry in `I18N`.",
+        "scope": "localization",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Working rules",
+          "line": 32,
+          "text": "- Every new interface text needs both an `en` and a `he` entry in `I18N`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Visual Changes",
+        "summary": "Check every visual change in English (LTR) and Hebrew (RTL), and on phone and desktop widths.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Working rules",
+          "line": 33,
+          "text": "- Check every visual change in English (LTR) and Hebrew (RTL), and on phone and desktop widths."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Opening Hours",
+        "summary": "Calculate opening hours in Israel time (`Asia/Jerusalem`), never in the visitor's time zone.",
+        "scope": "time",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Working rules",
+          "line": 34,
+          "text": "- Calculate opening hours in Israel time (`Asia/Jerusalem`), never in the visitor's time zone."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Text on yellow is dark brown",
+        "summary": "Use dark brown for text on yellow backgrounds.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "decisions.md",
+          "heading": "DEC-11: Yellow brand look with red actions",
+          "line": 69,
+          "text": "**Related rule:** Text on yellow is dark brown."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Shabbat closure",
+        "summary": "Shabbat must stay null in CONFIG.hours, meaning closed.",
+        "scope": "configuration",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-02: Opening hours and Shabbat (high)",
+          "line": 11,
+          "text": "`CONFIG.hours` controls the \"Open now\" sign, the hours tables and the pickup times. Shabbat must stay `null`, which means closed. The footer shows Sunday's hours for all of Sunday to Thursday, so different weekday hours also need a footer change."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Kashrut wording",
+        "summary": "Do not edit, translate, or shorten the kashrut certification text without the café's approval.",
+        "scope": "content",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-03: Kashrut wording (high)",
+          "line": 15,
+          "text": "The site names the certification: Badatz Mehadrin, Rav Avraham Rubin. Do not edit, translate again or shorten this text without the café's approval. The name appears in `CONFIG.kashrutAgency`, in several `I18N` texts, in the round seal drawing and in the stamp image. All must match."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Order of catering items",
+        "summary": "Add new items at the end of a group, or first give items permanent IDs.",
+        "scope": "data",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-04: Order of catering items (high)",
+          "line": 19,
+          "text": "Cart items are identified by their position in `DATA`, for example `c0` or `g3i3`. Moving, inserting or deleting an item can turn a customer's saved cart into different products. Two rules also depend on position: the 4-liter soup minimum is tied to group 3, item 3 (counting from 0), and \"hot dishes\" is tied to group 0. Add new items at the end of a group, or first give items permanent IDs."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "No server",
+        "summary": "Never put a private key or password in index.html.",
+        "scope": "security",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "Recurring technical limits",
+          "line": 31,
+          "text": "- **No server:** there is no backend and no database. Never put a private key or password in `index.html`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Catering Cart Quantity",
+        "summary": "The quantity of an item is between 0 and 99.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Catering cart rules",
+          "line": 64,
+          "text": "- The quantity of an item is between 0 and 99."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Soup Minimum",
+        "summary": "Soup has a minimum of 4 liters. The first tap on + adds 4, and going below 4 removes the soup.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Catering cart rules",
+          "line": 65,
+          "text": "- Soup has a minimum of 4 liters. The first tap on + adds 4, and going below 4 removes the soup."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Cart Persistence",
+        "summary": "The cart is saved in the visitor's browser and is emptied after an order is sent successfully.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Catering cart rules",
+          "line": 68,
+          "text": "- The cart is saved in the visitor's browser and is emptied after an order is sent successfully."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Pickup Date List",
+        "summary": "The list offers up to 75 open days and skips closed days, so Shabbat is never offered.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Pickup date and time rules",
+          "line": 72,
+          "text": "- The list offers up to 75 open days and skips closed days, so Shabbat is never offered."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Pickup Time Steps",
+        "summary": "Times are in 30-minute steps. The last one is 30 minutes before closing.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Pickup date and time rules",
+          "line": 74,
+          "text": "- Times are in 30-minute steps. The last one is 30 minutes before closing."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Today's Pickup Time",
+        "summary": "For today, the first time is at least one hour from now.",
+        "scope": "catering",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Pickup date and time rules",
+          "line": 75,
+          "text": "- For today, the first time is at least one hour from now."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Contact Form Phone Validation",
+        "summary": "If a phone number is entered, it must look valid.",
+        "scope": "contact",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Contact form fields",
+          "line": 85,
+          "text": "Required: name and message. Optional: phone. If a phone number is entered, it must look valid."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Text on Yellow",
+        "summary": "Never put white text on yellow; use dark brown `--ink-fixed` instead.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Text on yellow",
+          "line": 20,
+          "text": "Never put white text on yellow. White on `#F7B71D` has a contrast of only 1.8 to 1. Use dark brown `--ink-fixed`, which gives 8.2 to 1. White text on red is fine at 6.6 to 1."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "I18N Keys",
+        "summary": "Never write visible text only in HTML; add keys to both `en` and `he` in `I18N`.",
+        "scope": "localization",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Languages",
+          "line": 35,
+          "text": "- Never write visible text only in the HTML. Add a key to both `en` and `he` in `I18N`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Text Connection",
+        "summary": "Connect text with `data-i18n` and attributes with `data-i18n-attr`.",
+        "scope": "localization",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Languages",
+          "line": 36,
+          "text": "- Connect text with `data-i18n`, and attributes such as `alt` and `aria-label` with `data-i18n-attr`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "RTL CSS",
+        "summary": "Use logical CSS properties instead of left and right.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "RTL rules",
+          "line": 43,
+          "text": "- Use logical CSS properties, such as `margin-inline-start` and `inset-inline-end`, instead of left and right."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Gradients and Animations",
+        "summary": "Add a `[dir=\"rtl\"]` version for gradients and sideways animations.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "RTL rules",
+          "line": 44,
+          "text": "- Gradients and sideways animations do not flip by themselves. Add a `[dir=\"rtl\"]` version, as the hero shade and the food ribbon do."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Phone Numbers and Hours",
+        "summary": "Keep phone numbers, hours, and Instagram name left-to-right with `dir=\"ltr\"`.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "RTL rules",
+          "line": 45,
+          "text": "- Keep phone numbers, hours and the Instagram name left-to-right with `dir=\"ltr\"`, inside `<bdi>` where needed."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Shekel Sign",
+        "summary": "In Hebrew, the shekel sign comes after the number; in English, it comes before.",
+        "scope": "localization",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "RTL rules",
+          "line": 47,
+          "text": "- In Hebrew the shekel sign comes after the number (`140 ₪`). In English it comes before (`₪140`)."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Hours Format",
+        "summary": "Use 24-hour clock in Hebrew and am/pm in English.",
+        "scope": "localization",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "RTL rules",
+          "line": 48,
+          "text": "- Hours use the 24-hour clock in Hebrew and am/pm in English."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Accessibility Features",
+        "summary": "Keep the 'Skip to content' link and the visible focus outline.",
+        "scope": "accessibility",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Accessibility",
+          "line": 59,
+          "text": "- Keep the \"Skip to content\" link and the visible focus outline."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Form Errors",
+        "summary": "Form errors must appear next to the field and set `aria-invalid`.",
+        "scope": "accessibility",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Accessibility",
+          "line": 61,
+          "text": "- Form errors appear next to the field and set `aria-invalid`."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Image Alt Text",
+        "summary": "Decorative images have an empty `alt`; meaningful images have translated `alt` text.",
+        "scope": "accessibility",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Accessibility",
+          "line": 62,
+          "text": "- Decorative images have an empty `alt`. Meaningful images have translated `alt` text."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Motion Reduction",
+        "summary": "All decorative motion must stop when the visitor prefers reduced motion.",
+        "scope": "ui",
+        "source": {
+          "tool": "claude_code",
+          "file": "ui-rules.md",
+          "heading": "Motion",
+          "line": 66,
+          "text": "All decorative motion must stop when the visitor prefers reduced motion. This covers the slideshow, food ribbon, spinning bagels and delivery car."
+        },
+        "first_seen": "2026-12-22"
+      }
+    ],
+    "warnings": [
+      {
+        "title": "Sensitive Areas",
+        "summary": "Read `sensitive-areas.md` before changing hours, kashrut text, form sending, or the order of catering items.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "Working rules",
+          "line": 35,
+          "text": "- Read `sensitive-areas.md` before changing hours, kashrut text, form sending or the order of catering items."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Form Submission",
+        "summary": "Submitting a form sends a real email through EmailJS, so do that on purpose only.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "heading": "How to check a change",
+          "line": 39,
+          "text": "Open `index.html` in a browser. Visit `#home`, `#menu`, `#catering` and `#contact`, switch the language, add a catering item, and check the total. Submitting a form sends a real email through EmailJS, so do that on purpose only."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Data Storage in HTML",
+        "summary": "Storing business details, hours, flavors, spreads, catering items, prices, and interface text directly in `index.html` may lead to maintenance issues if the file becomes large or complex.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 12,
+          "text": "| Flavors, spreads, catering items, prices | `DATA` in `index.html` | The file is edited |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Browser Local Storage",
+        "summary": "Relying on browser `localStorage` for chosen language and catering cart data may cause data loss if the user clears their browser storage.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 14,
+          "text": "| Chosen language | Browser `localStorage`, key `hb-lang` | The visitor clears it |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Email Dependency",
+        "summary": "Depending solely on email for orders and messages may lead to issues if the email service fails or if emails are lost or delayed.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Where data is kept",
+          "line": 16,
+          "text": "| Orders and messages | Email only | Managed in the mailbox |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "External Dependencies",
+        "summary": "Relying on external services like EmailJS, Google Fonts, and the external ordering site introduces potential points of failure if these services become unavailable.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "data-and-integrations.md",
+          "heading": "Outside services",
+          "line": 33,
+          "text": "| External ordering site (`tbit.be` link) | Café menu, café prices and regular orders |"
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-01: Order email address",
+        "summary": "After any change to CONFIG.orderEmail or the EmailJS template, send a test order and check that it arrives.",
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-01: Order email address (high)",
+          "line": 7,
+          "text": "`CONFIG.orderEmail` is the address passed to EmailJS for catering orders and messages. After any change to it or to the EmailJS template, send a test order and check that it arrives."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-02: Opening hours and Shabbat",
+        "summary": "CONFIG.hours controls the 'Open now' sign, hours tables, and pickup times. Changes to weekday hours require a footer change.",
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-02: Opening hours and Shabbat (high)",
+          "line": 11,
+          "text": "`CONFIG.hours` controls the \"Open now\" sign, the hours tables and the pickup times. Shabbat must stay `null`, which means closed. The footer shows Sunday's hours for all of Sunday to Thursday, so different weekday hours also need a footer change."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-03: Kashrut wording",
+        "summary": "The kashrut certification text must match across CONFIG.kashrutAgency, I18N texts, and images.",
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-03: Kashrut wording (high)",
+          "line": 15,
+          "text": "The site names the certification: Badatz Mehadrin, Rav Avraham Rubin. Do not edit, translate again or shorten this text without the café's approval. The name appears in `CONFIG.kashrutAgency`, in several `I18N` texts, in the round seal drawing and in the stamp image. All must match."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-04: Order of catering items",
+        "summary": "Moving, inserting, or deleting items in DATA can alter customer's saved carts. Rules for soup minimum and hot dishes depend on item positions.",
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-04: Order of catering items (high)",
+          "line": 19,
+          "text": "Cart items are identified by their position in `DATA`, for example `c0` or `g3i3`. Moving, inserting or deleting an item can turn a customer's saved cart into different products. Two rules also depend on position: the 4-liter soup minimum is tied to group 3, item 3 (counting from 0), and \"hot dishes\" is tied to group 0. Add new items at the end of a group, or first give items permanent IDs."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-05: Prices",
+        "summary": "Prices in DATA must match the café's printable PDF order form.",
+        "severity": "medium",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-05: Prices (medium)",
+          "line": 23,
+          "text": "Prices are written in `DATA` and also appear in the café's printable PDF order form, which is a separate file. Update both when prices change."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "WARN-06: Text in two languages",
+        "summary": "Changing only English leaves Hebrew outdated, especially for hours, prices, cancellation policy, and kashrut.",
+        "severity": "medium",
+        "source": {
+          "tool": "claude_code",
+          "file": "sensitive-areas.md",
+          "heading": "WARN-06: Text in two languages (medium)",
+          "line": 27,
+          "text": "Changing only English leaves the Hebrew version with old information. This matters most for hours, prices, the cancellation policy and kashrut."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "External Ordering Site",
+        "summary": "Regular café orders are not handled by this site. Every 'Order online' button opens the external ordering site at the address in `CONFIG.orderUrl`.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Café ordering",
+          "line": 25,
+          "text": "Regular café orders are not handled by this site. Every \"Order online\" button opens the external ordering site at the address in `CONFIG.orderUrl`. The full café menu and its current prices are also there, not on this site."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Catering Total Estimate",
+        "summary": "The total is an estimate. The café confirms the final total by phone.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Catering cart rules",
+          "line": 66,
+          "text": "- The total is an estimate. The café confirms the final total by phone."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Heat and Cut Checkboxes",
+        "summary": "'Heat' and 'Cut' checkboxes appear only when the cart contains a hot dish.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Catering cart rules",
+          "line": 67,
+          "text": "- \"Heat\" and \"Cut\" checkboxes appear only when the cart contains a hot dish."
+        },
+        "first_seen": "2026-12-22"
+      },
+      {
+        "title": "Cancellation Policy Text Only",
+        "summary": "This is text only. The site does not process payments or cancellations.",
+        "severity": "unknown",
+        "source": {
+          "tool": "claude_code",
+          "file": "spec.md",
+          "heading": "Cancellation policy",
+          "line": 89,
+          "text": "Cancelling within 48 hours of pickup costs 50% of the order. Orders cannot be cancelled within 24 hours of pickup. This is text only. The site does not process payments or cancellations."
+        },
+        "first_seen": "2026-12-22"
+      }
+    ]
+  },
+  "generated_at": "2026-12-22T21:55:17+02:00"
+}

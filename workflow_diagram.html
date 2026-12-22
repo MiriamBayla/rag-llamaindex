@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he"><head><meta charset="utf-8"><title>RAG workflow</title><style>
+body{margin:0;background:#fff} svg{display:block;margin:auto;max-width:100%;height:auto;font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1f2630}
+.n{font-size:17px;font-weight:600} .s{font-size:14px;direction:rtl} .e{font-size:13px;font-family:Consolas,"DejaVu Sans Mono",monospace;fill:#444c56} .l{font-size:14px;direction:rtl}
+</style></head><body><svg viewBox="0 0 1640 1010" width="1640" height="1010" role="img" aria-label="תרשים זרימה של ה-Workflow"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444c56"/></marker></defs>
+<rect x="450.0" y="24" width="250" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="575" y="51" class="s" text-anchor="middle">המשתמש שואל שאלה</text>
+<rect x="450" y="120" width="250" height="68" rx="10" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="575" y="149" class="n" text-anchor="middle">check_question</text>
+<text x="575" y="171" class="s" text-anchor="middle">האם בכלל יש שאלה?</text>
+<rect x="450" y="262" width="250" height="68" rx="10" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="575" y="291" class="n" text-anchor="middle">choose_route</text>
+<text x="575" y="313" class="s" text-anchor="middle">ה־LLM בוחר: חיפוש או טבלאות?</text>
+<rect x="450" y="404" width="250" height="68" rx="10" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="575" y="433" class="n" text-anchor="middle">search</text>
+<text x="575" y="455" class="s" text-anchor="middle">הקטעים הקרובים ביותר מ־Pinecone</text>
+<rect x="450" y="546" width="250" height="68" rx="10" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="575" y="575" class="n" text-anchor="middle">check_results</text>
+<text x="575" y="597" class="s" text-anchor="middle">האם נמצאו קטעים מתאימים?</text>
+<rect x="450" y="688" width="250" height="68" rx="10" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="575" y="717" class="n" text-anchor="middle">write_answer</text>
+<text x="575" y="739" class="s" text-anchor="middle">ה־LLM מנסח תשובה מהקטעים</text>
+<rect x="450" y="830" width="250" height="68" rx="10" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="575" y="859" class="n" text-anchor="middle">check_answer</text>
+<text x="575" y="881" class="s" text-anchor="middle">האם התשובה נמצאה בקטעים?</text>
+<rect x="30" y="546" width="250" height="68" rx="10" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="155" y="575" class="n" text-anchor="middle">rewrite_query</text>
+<text x="155" y="597" class="s" text-anchor="middle">ה־LLM מנסח חיפוש מכיוון אחר</text>
+<rect x="1055" y="404" width="250" height="68" rx="10" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="1180" y="433" class="n" text-anchor="middle">write_query</text>
+<text x="1180" y="455" class="s" text-anchor="middle">ה־LLM ממלא את השאילתה</text>
+<rect x="1055" y="546" width="250" height="68" rx="10" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="1180" y="575" class="n" text-anchor="middle">read_tables</text>
+<text x="1180" y="597" class="s" text-anchor="middle">כל השורות שמתאימות לשאילתה</text>
+<rect x="1055" y="688" width="250" height="68" rx="10" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="1180" y="717" class="n" text-anchor="middle">write_table_answer</text>
+<text x="1180" y="739" class="s" text-anchor="middle">ה־LLM עונה, הקוד מוסיף את השורות</text>
+<path d="M575 68V116" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="97.0" class="e" text-anchor="start">QuestionEvent</text>
+<path d="M575 188V258" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="228.0" class="e" text-anchor="start">RouteEvent</text>
+<path d="M575 330V400" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="370.0" class="e" text-anchor="start">SearchEvent</text>
+<path d="M575 472V542" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="512.0" class="e" text-anchor="start">ResultsEvent</text>
+<path d="M575 614V684" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="654.0" class="e" text-anchor="start">ChunksReadyEvent</text>
+<path d="M575 756V826" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="796.0" class="e" text-anchor="start">DraftEvent</text>
+<path d="M575 898V942" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="587" y="925.0" class="e" text-anchor="start">StopEvent</text>
+<rect x="450.0" y="946" width="250" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="575" y="973" class="s" text-anchor="middle">תשובה + מקורות</text>
+<path d="M700 296H1180V400" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="940" y="286" class="e" text-anchor="middle">TablesEvent</text>
+<path d="M1180 472V542" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="1192" y="512.0" class="e" text-anchor="start">QueryReadyEvent</text>
+<path d="M1180 614V684" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="1192" y="654.0" class="e" text-anchor="start">RowsReadyEvent</text>
+<path d="M1180 756V942" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="1192" y="854.0" class="e" text-anchor="start">StopEvent</text>
+<rect x="1055.0" y="946" width="250" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="1180" y="973" class="s" text-anchor="middle">תשובה + מקורות</text>
+<path d="M450 580H284" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="362" y="570" class="e" text-anchor="middle">SearchAgainEvent</text>
+<path d="M450 864H155V618" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="854" class="e" text-anchor="middle">SearchAgainEvent</text>
+<path d="M155 546V438H446" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="428" class="e" text-anchor="middle">SearchEvent</text>
+<path d="M700 154H786" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="740" y="144" class="e" text-anchor="middle">StopEvent</text>
+<rect x="790.0" y="132" width="210" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="895" y="159" class="s" text-anchor="middle">נא להקליד שאלה</text>
+<path d="M700 580H786" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="740" y="570" class="e" text-anchor="middle">StopEvent</text>
+<rect x="790.0" y="558" width="210" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="895" y="585" class="s" text-anchor="middle">לא נמצא דבר בקבצים</text>
+<path d="M700 864H786" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="740" y="854" class="e" text-anchor="middle">StopEvent</text>
+<rect x="790.0" y="842" width="210" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="895" y="869" class="s" text-anchor="middle">אין תשובה בקבצים</text>
+<path d="M1055 438H704" fill="none" stroke="#444c56" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="850" y="428" class="e" text-anchor="middle">SearchEvent</text>
+<text x="850" y="458" class="s" text-anchor="middle">אם הטבלאות לא עזרו</text>
+<path d="M1055 566H1022V438" fill="none" stroke="#444c56" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1055 722H1022V566" fill="none" stroke="#444c56" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1305 580H1406" fill="none" stroke="#444c56" stroke-width="2" marker-end="url(#a)"/>
+<text x="1353" y="570" class="e" text-anchor="middle">StopEvent</text>
+<rect x="1410.0" y="558" width="210" height="44" rx="22" fill="#eef0f2" stroke="#6b7480" stroke-width="1.5"/>
+<text x="1515" y="585" class="s" text-anchor="middle">אין פריטים מהתקופה הזו</text>
+<text x="30" y="130" class="l" text-anchor="end">מסלול 1: חיפוש סמנטי (משמאל)</text>
+<text x="30" y="154" class="l" text-anchor="end">מסלול 2: טבלאות (מימין)</text>
+<text x="30" y="186" class="l" text-anchor="end">לכל היותר 2 חיפושים לשאלה,</text>
+<text x="30" y="206" class="l" text-anchor="end">ולכן הלולאה תמיד נגמרת.</text>
+<rect x="30" y="36" width="18" height="18" rx="4" fill="#e4effc" stroke="#2f6db5" stroke-width="2"/>
+<text x="58" y="50" class="l" text-anchor="end">שלב בלי LLM</text>
+<rect x="30" y="64" width="18" height="18" rx="4" fill="#fff1cc" stroke="#c98a00" stroke-width="2"/>
+<text x="58" y="78" class="l" text-anchor="end">שלב שפונה ל־LLM</text>
+</svg></body></html>
